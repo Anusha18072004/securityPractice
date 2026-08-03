@@ -17,12 +17,8 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception{
         http.authorizeHttpRequests((requests)->
-                requests
-                        .requestMatchers("/contact",
-                                "/public/**").permitAll()
-                        .requestMatchers("/admin/**").denyAll()
-                        .anyRequest().authenticated());
-        http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+                requests.anyRequest().authenticated());
+        http.csrf(csrf ->csrf.disable());
         http.httpBasic(withDefaults());
         return http.build();
 
