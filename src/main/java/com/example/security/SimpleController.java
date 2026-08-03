@@ -11,4 +11,9 @@ public class SimpleController {
     public String hello(){
         return "Hello Guys welcome to Introduction of security";
     }
+
+    @GetMapping("/contact")
+    public String contact(){
+        return "Hello Guys welcome to Introduction of security";
+    }
 }
